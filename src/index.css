@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --color-zinc-page: #E9ECEF;   /* galvanised sheet */
+  --color-plate: #F8F9FA;       /* working surface */
+  --color-ink: #1D2B38;         /* blued steel */
+  --color-graphite: #56636F;    /* secondary text */
+  --color-rule: #C9D0D6;        /* lines */
+  --color-own: #1E8E7E;         /* your figure: patina green */
+  --color-own-soft: #D6EDE9;
+  --color-dflt: #B7791F;        /* EU default: brass */
+  --color-dflt-soft: #F5E7CF;
+  --color-alert: #B42318;
+}
+
+@layer base {
+html { background: var(--color-zinc-page); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-variation-settings: "wdth" 100; -webkit-font-smoothing: antialiased; }
+.num { font-variant-numeric: tabular-nums; }
+.condensed { font-variation-settings: "wdth" 72; }
+.wide { font-variation-settings: "wdth" 118; }
+
+:focus-visible { outline: 2px solid var(--color-own); outline-offset: 2px; border-radius: 4px; }
+
+input, select, textarea {
+  background: white; border: 1px solid var(--color-rule); border-radius: 6px; padding: 0.45rem 0.6rem; width: 100%;
+  font: inherit; color: inherit;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--color-ink); outline: none; box-shadow: 0 0 0 3px #1D2B3820; }
+input[type=checkbox], input[type=radio] { width: auto; padding: 0; accent-color: var(--color-ink); }
+label { display: block; font-size: 0.8rem; color: var(--color-graphite); margin-bottom: 0.2rem; }
+
+
+}
+
+@layer components {
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 6px; padding: 0.55rem 0.95rem; font-weight: 600; border: 1px solid var(--color-ink); cursor: pointer; }
+.btn-primary { background: var(--color-ink); color: white; }
+.btn-primary:hover { background: #2A3D4F; }
+.btn-ghost { background: transparent; color: var(--color-ink); }
+.btn-ghost:hover { background: #1D2B380D; }
+.btn-quiet { border-color: transparent; background: transparent; color: var(--color-graphite); padding: 0.3rem 0.5rem; font-weight: 500; }
+.btn-quiet:hover { color: var(--color-ink); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marker-in { animation: slide 700ms cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes slide { from { transform: translateX(var(--from, -40px)); opacity: 0 } to { transform: none; opacity: 1 } }
+}
+
+@media print {
+  html, body { background: white; }
+  .no-print { display: none !important; }
+  .sheet { break-after: page; box-shadow: none !important; border: none !important; }
+}

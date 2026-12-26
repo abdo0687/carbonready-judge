@@ -1,0 +1,16 @@
+{
+  "name": "CarbonReady: CBAM figures for steel and aluminium exporters",
+  "short_name": "CarbonReady",
+  "description": "Work out the CO2 embedded in your steel and aluminium products the EU CBAM way, and give your EU buyer a data sheet.",
+  "start_url": "/#/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E9ECEF",
+  "theme_color": "#1D2B38",
+  "lang": "en",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
